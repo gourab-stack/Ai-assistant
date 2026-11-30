@@ -1,7 +1,10 @@
 from flask import Flask, request, jsonify
+from openai import OpenAI
 import os
 
-app = Flask(__name__)
+app = Flask(name)
+
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 @app.route("/")
 def home():
@@ -10,15 +13,22 @@ def home():
 @app.route("/ask", methods=["POST"])
 def ask():
     data = request.get_json(silent=True) or {}
-    question = data.get("text", "")
+    question = data.get("text", "").strip()
 
     if not question:
         return jsonify({"error": "No text provided"}), 400
 
-    # AI processing will be connected here
-    return jsonify({
-        "reply": "Your backend received: " + question
-    })
+    try:
+        response = client.responses.create(
+            model="gpt-5.5",
+            input=question,
+            max_output_tokens=300
+        )
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+        return jsonify({"reply": response.output_text})
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+if name == "main":
+    app.run(host="0.0.0.0", port=10000)
