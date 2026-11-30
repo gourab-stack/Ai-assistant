@@ -27,8 +27,9 @@ def ask():
 
         return jsonify({"reply": response.output_text})
 
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+   except Exception:
+    app.logger.exception("AI request failed")
+    return jsonify({"error": "AI request failed. Check server logs."}), 500
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
