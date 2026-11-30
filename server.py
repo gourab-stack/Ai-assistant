@@ -2,7 +2,7 @@ import os
 from flask import Flask, request, jsonify
 from openai import OpenAI
 
-app = Flask(name)
+app = Flask(__name__)
 
 # Load API key from Render Environment Variables
 api_key = os.getenv("OPENAI_API_KEY")
@@ -61,5 +61,5 @@ def ask():
         }), 500
 
 
-if name == "main":
+if __name__ == "main":
     app.run(host="0.0.0.0", port=10000)
