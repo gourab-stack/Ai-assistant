@@ -2,7 +2,7 @@ import os
 from flask import Flask, request, jsonify
 from google import genai
 
-app = Flask(name)
+app = Flask(__name__)
 
 # Connect to Gemini
 client = genai.Client(
