@@ -2,4 +2,4 @@ flask
 requests
 python-dotenv
 gunicorn
-google-genai
+google-genai>=2.33.0
